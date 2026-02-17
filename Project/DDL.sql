@@ -1,0 +1,38 @@
+-- Database structure
+CREATE DATABASE Academy
+GO
+
+
+USE Academy
+GO
+
+CREATE TABLE Faculties(
+    Id INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
+    Dean VARCHAR(50) CHECK(Dean != '') NOT NULL,
+    Name VARCHAR(100) UNIQUE CHECK(Name != '') NOT NULL
+)
+
+CREATE TABLE Departments(
+    Id INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
+    Financing INT DEFAULT 0 CHECK(Financing >= 0) NOT NULL,
+    Name VARCHAR(100) UNIQUE CHECK(Name != '') NOT NULL
+)
+
+CREATE TABLE Groups(
+    Id INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
+    Name NVARCHAR(10) UNIQUE CHECK(Name != '') NOT NULL,
+    Rating INT CHECK(Rating BETWEEN 0 AND 5) NOT NULL,
+    Year INT CHECK(Year BETWEEN 1 AND 5) NOT NULL
+)
+
+CREATE TABLE Teachers(
+    Id INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
+    EmploymentDate DATETIME CHECK(EmploymentDate BETWEEN '01-01-1990' AND GETDATE()) NOT NULL,
+    IsAssistant BIT DEFAULT 0 NOT NULL,
+    IsProfessor BIT NOT NULL,
+    Name NVARCHAR(50) CHECK(Name != '') NOT NULL,
+    Surname NVARCHAR(50) CHECK(Surname != '') NOT NULL,
+    Position NVARCHAR(100) CHECK(Position != '') NOT NULL,
+    Premium MONEY DEFAULT 0 CHECK(Premium >= 0) NOT NULL,
+    Salary MONEY CHECK(Salary > 0) NOT NULL
+)
